@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sofía ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-destello: #ff477e;
+            --texto-principal: #590d22;
+            --texto-cuerpo: #7b4f4f;
+            --carta-fondo: rgba(255, 251, 240, 0.9);
+            --luz-farol: #fff3b0;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffccd5; 
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            transition: background 2s ease;
+        }
+
+        .contenedor-fase {
+            display: none;
+            opacity: 0;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 1s ease;
+            width: 85%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        .activa { display: flex; opacity: 1; }
+
+        h1, h2, h3 {
+            font-family: 'Cherry Bomb One', cursive;
+            color: var(--rosa-destello);
+            margin: 0;
+        }
+
+        h1 { font-size: 3rem; }
+        h3 { font-size: 1.8rem; margin-bottom: 15px; }
+
+        .carta {
+            background: var(--carta-fondo);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px 20px;
+            box-shadow: 0 20px 70px rgba(255, 71, 126, 0.15);
+        }
+
+        .cuadro-punteado {
+            background: var(--carta-fondo);
+            border: 4px dashed var(--rosa-destello);
+            border-radius: 40px;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .contenedor-burbujas {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .burbuja {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.2);
+            animation: flotar-burbuja 3s infinite ease-in-out;
+            transition: 0.3s;
+        }
+
+        @keyframes flotar-burbuja {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        #nota-burbuja {
+            margin-top: 20px;
+            min-height: 50px;
+            font-weight: 700;
+            color: var(--texto-principal);
+            font-size: 1.1rem;
+        }
+
+        .btn-siguiente {
+            margin-top: 25px;
+            background: var(--rosa-destello);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.3);
+        }
+
+        .elemento-lluvia {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+            top: -50px;
+            animation: caer-y-girar linear forwards;
+        }
+
+        @keyframes caer-y-girar {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(105vh) translateX(100px) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .foto-sofia {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--rosa-destello);
+            box-shadow: 0 0 20px rgba(255, 71, 126, 0.3);
+            display: none;
+            margin: 20px auto;
+            object-fit: cover;
+            animation: aparecer 2s ease forwards;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .farol {
+            font-size: 7rem;
+            cursor: pointer;
+            transition: 0.5s;
+            filter: drop-shadow(0 0 10px rgba(255, 243, 176, 0.3));
+        }
+
+        .farol-encendido {
+            filter: drop-shadow(0 0 30px var(--luz-farol)) drop-shadow(0 0 50px var(--rosa-destello));
+            transform: scale(1.1);
+        }
+
+        @keyframes subir-suave {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musicaFondo" loop>
+        <source src="música.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="fase1" class="contenedor-fase activa">
+        <p style="letter-spacing: 4px; color: var(--texto-cuerpo); margin-bottom: 50px; font-weight: 700;">PARA SOFÍA</p>
+        <div style="font-size: 110px; cursor: pointer; animation: flotar 3s infinite ease-in-out;" onclick="iniciarConMusica()">💌</div>
+    </div>
+
+    <div id="fase2" class="contenedor-fase">
+        <div class="carta">
+            <h1>Sofía... ✨</h1>
+            <p style="color: var(--texto-cuerpo); font-size: 1.1rem; font-weight: 500;">
+                Quería enviarte algo tan especial como tú. <br>
+                Que este detalle te recuerde la luz que transmites cada día.
+            </p>
+            <button class="btn-siguiente" onclick="cambiarFase(2, 3)">Tengo algo más... 🌷</button>
+        </div>
+    </div>
+
+    <div id="fase3" class="contenedor-fase">
+        <div class="cuadro-punteado">
+            <h2>¡Un Deseo!</h2>
+            <p style="font-size: 0.9rem; color: var(--texto-cuerpo); font-weight: 500;">
+                Cierra los ojos, piensa en algo lindo y toca la flor central.
+            </p>
+            <div style="font-size: 4rem; cursor: pointer;" onclick="activarDeseo()">🌻</div>
+            <p id="mensaje-final" style="margin-top: 15px; opacity: 0; transition: 1s; font-weight: 700; color: var(--texto-principal);">
+                ¡Que se cumpla todo lo que sueñas! 😊
+            </p>
+            <button id="btn-fase4" class="btn-siguiente" style="display: none;" onclick="cambiarFase(3, 4)">¿Una sorpresa más? 🎁</button>
+        </div>
+    </div>
+
+    <div id="fase4" class="contenedor-fase">
+        <div class="carta">
+            <h3>Destellos para ti</h3>
+            <div class="contenedor-burbujas">
+                <div class="burbuja" onclick="revelarNota('Eres una persona increíble 🌟')">⭐</div>
+                <div class="burbuja" onclick="revelarNota('Tu sonrisa ilumina todo 😊')">☀️</div>
+                <div class="burbuja" onclick="revelarNota('Gracias por tu amistad 💖')">✨</div>
+                <div class="burbuja" onclick="revelarNota('Nunca dejes de brillar 🚀')">🌙</div>
+            </div>
+            <p id="nota-burbuja">...</p>
+            <button class="btn-siguiente" onclick="cambiarFase(4, 5)">¿Y lo último? 🎁</button>
+        </div>
+    </div>
+
+    <div id="fase5" class="contenedor-fase">
+        <div class="cuadro-punteado">
+            <div id="regalo" style="font-size: 6rem; cursor: pointer; animation: flotar 3s infinite ease-in-out;" onclick="finalizarTodo()">🎁</div>
+            <h2 id="tit-final">¡Para ti!</h2>
+            <p id="txt-final" style="color: var(--texto-cuerpo); font-weight: 500;">Toca el regalo, Sofía...</p>
+            <button id="btn-fase6" class="btn-siguiente" style="display: none;" onclick="cambiarFase(5, 6)">¿Algo mágico? ✨</button>
+        </div>
+    </div>
+
+    <div id="fase6" class="contenedor-fase">
+        <div class="cuadro-punteado">
+            <div id="diamante" style="font-size: 6rem; cursor: pointer; animation: flotar 3s infinite ease-in-out;" onclick="faseFinalPremium()">💎</div>
+            <h2 id="tit-f6">Brillo Final</h2>
+            <p id="txt-f6" style="color: var(--texto-cuerpo); font-weight: 500;">Toca el diamante para Sofía...</p>
+            <div id="mensaje-premium" style="display:none; margin-top:15px;">
+                <h3 style="color: var(--rosa-destello);">¡Eres Única!</h3>
+                <p style="color: var(--texto-principal); font-weight: bold; font-size: 1.1rem;">Nunca olvides lo valiosa que eres. ✨</p>
+            </div>
+            <button id="btn-fase7" class="btn-siguiente" style="display: none;" onclick="cambiarFase(6, 7)">¿Para la princesa? 👑</button>
+        </div>
+    </div>
+
+    <div id="fase7" class="contenedor-fase">
+        <div class="cuadro-punteado">
+            <div id="corona" style="font-size: 7rem; cursor: pointer; animation: flotar 3s infinite ease-in-out;" onclick="coronacionSofia()">👑</div>
+            <h2 id="tit-f7">Princesa Sofía</h2>
+            <p id="txt-f7" style="color: var(--texto-cuerpo); font-weight: 500;">Toca la corona...</p>
+            <img id="foto-sofia" class="foto-sofia" src="https://i.postimg.cc/B6hKnmw5/images-(10).jpg" alt="Princesa Sofía">
+            <div id="msg-realeza" style="display:none; margin-top:10px;">
+                <p style="color: var(--texto-principal); font-weight: bold; font-size: 1.1rem;">Eres la dueña de tus sueños. ✨🤴</p>
+                <button class="btn-siguiente" onclick="cambiarFase(7, 8)">¿Un último deseo? 🏮</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="fase8" class="contenedor-fase">
+        <div class="cuadro-punteado">
+            <div id="farol" class="farol" onclick="encenderFarol()">🏮</div>
+            <h2 id="tit-f8">Farol de los Deseos</h2>
+            <p id="txt-f8" style="color: var(--texto-cuerpo); font-weight: 500;">Toca el farol para iluminar tu camino...</p>
+            <div id="mensaje-bonito" style="display:none; margin-top:20px;">
+                <h3 style="color: var(--rosa-destello);">¡Que tu luz nunca se apague!</h3>
+                <p style="color: var(--texto-principal); font-weight: bold;">Gracias por ser tan especial, Sofía. El mundo es más bonito contigo. ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let lluviaActiva = false;
+
+        function iniciarConMusica() {
+            const musica = document.getElementById('musicaFondo');
+            musica.play().catch(error => console.log("La reproducción automática requiere interacción previa"));
+            cambiarFase(1, 2);
+        }
+
+        function cambiarFase(actual, siguiente) {
+            const fActual = document.getElementById('fase' + actual);
+            const fSiguiente = document.getElementById('fase' + siguiente);
+            fActual.style.opacity = '0';
+            setTimeout(() => {
+                fActual.classList.remove('activa');
+                fSiguiente.classList.add('activa');
+                setTimeout(() => fSiguiente.style.opacity = '1', 50);
+            }, 800);
+            if (!lluviaActiva) {
+                setInterval(crearLluvia, 200);
+                lluviaActiva = true;
+            }
+        }
+
+        function activarDeseo() {
+            document.getElementById('mensaje-final').style.opacity = '1';
+            document.getElementById('btn-fase4').style.display = 'inline-block';
+        }
+
+        function revelarNota(mensaje) {
+            const nota = document.getElementById('nota-burbuja');
+            nota.style.opacity = '0';
+            setTimeout(() => {
+                nota.innerText = mensaje;
+                nota.style.opacity = '1';
+            }, 300);
+        }
+
+        function finalizarTodo() {
+            const regalo = document.getElementById('regalo');
+            regalo.innerText = "💝";
+            regalo.style.animation = "none";
+            document.getElementById('tit-final').innerText = "¡Hecho con cariño!";
+            document.getElementById('btn-fase6').style.display = 'inline-block';
+        }
+
+        function faseFinalPremium() {
+            const diamante = document.getElementById('diamante');
+            diamante.innerText = "✨👑✨";
+            diamante.style.transform = "scale(1.2)";
+            document.getElementById('tit-f6').innerText = "Para una Reina";
+            document.getElementById('txt-f6').style.display = "none";
+            document.getElementById('mensaje-premium').style.display = "block";
+            document.getElementById('btn-fase7').style.display = 'inline-block';
+            for(let i=0; i<30; i++) setTimeout(() => crearLluvia(true), i*100);
+        }
+
+        function coronacionSofia() {
+            const corona = document.getElementById('corona');
+            corona.innerText = "✨👸✨";
+            corona.style.animation = "none";
+            document.getElementById('tit-f7').innerText = "¡Coronada!";
+            document.getElementById('txt-f7').style.display = "none";
+            document.getElementById('foto-sofia').style.display = "block";
+            document.getElementById('msg-realeza').style.display = "block";
+            for(let i=0; i<60; i++) {
+                setTimeout(() => crearLluvia(true), i*50);
+            }
+        }
+
+        function encenderFarol() {
+            const farol = document.getElementById('farol');
+            farol.classList.add('farol-encendido');
+            farol.innerText = "✨🏮✨";
+            document.getElementById('tit-f8').innerText = "¡Deseo Iluminado!";
+            document.getElementById('txt-f8').style.display = "none";
+            document.getElementById('mensaje-bonito').style.display = "block";
+            for(let i=0; i<80; i++) {
+                setTimeout(() => crearLluviaSuave(), i*60);
+            }
+        }
+
+        function crearLluviaSuave() {
+            const items = ['✨', '💖', '💕', '🌟', '🌷'];
+            const el = document.createElement('div');
+            el.classList.add('elemento-lluvia');
+            el.innerText = items[Math.floor(Math.random() * items.length)];
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.bottom = "0px";
+            el.style.top = "auto";
+            el.style.fontSize = (Math.random() * 20 + 20) + "px";
+            const dur = Math.random() * 4 + 5;
+            el.style.animation = `subir-suave ${dur}s ease-out forwards`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), dur * 1000);
+        }
+
+        function crearLluvia(especial = false) {
+            const itemsNormal = ['🌸', '✨', '💕', '🌷'];
+            const itemsEspecial = ['👑', '⭐', '✨', '💖', '💍', '💎', '🏰'];
+            const items = especial ? itemsEspecial : itemsNormal;
+            
+            const el = document.createElement('div');
+            el.classList.add('elemento-lluvia');
+            el.innerText = items[Math.floor(Math.random() * items.length)];
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.fontSize = (Math.random() * 20 + 25) + "px";
+            const dur = Math.random() * 3 + 4;
+            el.style.animationDuration = dur + "s";
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), dur * 1000);
+        }
+    </script>
+</body>
+</html>
